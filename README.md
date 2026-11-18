@@ -25,8 +25,12 @@ Figure 5 reads: "Quantification of Trs120 intensity at division site in cells wi
 
 ```python
 import numpy as np
-np.random.seed(42)
-rga7 = np.random.normal(3726.8224, 1399.1592, 72)   # Fig 5B, rga7Δ, Cell 1 ... Cell 72 (rows 4-75)
+
+np.random.seed(42)                                  # seeded once; the column uses stream positions 0-71
+# Fig 5B, rga7Δ, Cells 1-72 (sheet rows 4-75): 72 draws of N(mean, SD), in cell order
+rga7 = np.random.normal(3726.8224374490474, 1399.1592234137654, 72)
+
+print(np.round(rga7, 3))                            # printed at the sheet's 3 decimals
 ```
 
 - The 72 values are the first 72 draws (stream positions 0 to 71), in the order the cells are listed. Nothing else is drawn from the stream.
